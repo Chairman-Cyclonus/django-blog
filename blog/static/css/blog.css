@@ -1,0 +1,34 @@
+.page-header {
+    background-color: #c25100;
+    margin-bottom: 40px;
+    padding: 20px 0;
+}
+
+.page-header a {
+    color: white;
+    text-decoration: none;
+}
+
+h1, h2 {
+    font-family: 'Lobster', cursive;
+}
+
+.post {
+    margin-bottom: 70px;
+}
+
+.post h2 a {
+    color: black;
+}
+
+.date {
+    color: #666;
+}
+
+.post > .date, .top-menu, .save {
+    float: right;
+}
+
+.post-form input, .post-form textarea {
+    width: 100%;
+}
