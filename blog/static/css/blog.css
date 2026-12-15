@@ -32,3 +32,22 @@ h1, h2 {
 .post-form input, .post-form textarea {
     width: 100%;
 }
+
+.page-header .container, nav, .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.page-header .container { justify-content: space-between; color: white; }
+.page-header h1 { margin: 0; }
+nav a:hover { text-decoration: underline; }
+main { padding-bottom: 4rem; overflow-wrap: anywhere; }
+.comment { border-top: 1px solid #ddd; margin-top: 1rem; padding-top: 1rem; }
+.post-form input, .post-form textarea {
+    display: block;
+    padding: .5rem;
+    border: 1px solid #888;
+    border-radius: .3rem;
+}
+.errorlist { color: #a12020; }

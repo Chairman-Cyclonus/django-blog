@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+    <h2>Drafts</h2>
+    {% for post in posts %}
+        <article class="post">
+            <time class="date">{{ post.created_date }}</time>
+            <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+            <p>{{ post.text|truncatewords:30 }}</p>
+        </article>
+    {% empty %}
+        <p>You have no drafts. <a href="{% url 'post_new' %}">Start a post</a></p>
+    {% endfor %}
+{% endblock %}

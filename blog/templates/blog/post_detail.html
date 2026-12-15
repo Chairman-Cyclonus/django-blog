@@ -1,9 +1,58 @@
 {% extends 'blog/base.html' %}
-
 {% block content %}
     <article class="post">
-        <time class="date" datetime="{{ post.published_date|date:'c' }}">{{ post.published_date }}</time>
+        <div class="date">
+            {% if not post.published_date %}Draft
+            {% elif not published %}Scheduled for {{ post.published_date }}
+            {% else %}{{ post.published_date }}{% endif %}
+        </div>
         <h2>{{ post.title }}</h2>
         <p>{{ post.text|linebreaksbr }}</p>
+        {% if can_manage %}
+            <div class="actions">
+                <a class="btn btn-outline-dark" href="{% url 'post_edit' post.pk %}">Edit</a>
+                {% if not post.published_date %}
+                    <form method="post" action="{% url 'post_publish' post.pk %}">
+                        {% csrf_token %}
+                        <button class="btn btn-dark">Publish</button>
+                    </form>
+                {% endif %}
+                <form method="post" action="{% url 'post_remove' post.pk %}"
+                      onsubmit="return confirm('Delete this post and its comments?')">
+                    {% csrf_token %}
+                    <button class="btn btn-outline-danger">Delete post</button>
+                </form>
+            </div>
+        {% endif %}
     </article>
+    {% if published %}
+        <section id="comments">
+            <h3>Comments</h3>
+            <a href="{% url 'add_comment_to_post' post.pk %}">Add comment</a>
+            {% for comment in comments %}
+                <article class="comment">
+                    <strong>{{ comment.author }}</strong>
+                    <time class="date">{{ comment.created_date }}</time>
+                    <p>{{ comment.text|linebreaksbr }}</p>
+                    {% if can_manage %}
+                        <div class="actions">
+                            {% if not comment.approved_comment %}
+                                Pending approval
+                                <form method="post" action="{% url 'comment_approve' comment.pk %}">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-dark">Approve</button>
+                                </form>
+                            {% endif %}
+                            <form method="post" action="{% url 'comment_remove' comment.pk %}">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>No comments yet.</p>
+            {% endfor %}
+        </section>
+    {% endif %}
 {% endblock %}
